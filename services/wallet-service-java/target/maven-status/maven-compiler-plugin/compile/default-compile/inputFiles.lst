@@ -1,0 +1,10 @@
+/home/fouche/dev/projects/rank-ai-harness-poc/services/wallet-service-java/src/main/java/com/rank/wallet/WalletServiceApplication.java
+/home/fouche/dev/projects/rank-ai-harness-poc/services/wallet-service-java/src/main/java/com/rank/wallet/api/DepositRequest.java
+/home/fouche/dev/projects/rank-ai-harness-poc/services/wallet-service-java/src/main/java/com/rank/wallet/api/WalletController.java
+/home/fouche/dev/projects/rank-ai-harness-poc/services/wallet-service-java/src/main/java/com/rank/wallet/application/DepositService.java
+/home/fouche/dev/projects/rank-ai-harness-poc/services/wallet-service-java/src/main/java/com/rank/wallet/application/SaferGamblingException.java
+/home/fouche/dev/projects/rank-ai-harness-poc/services/wallet-service-java/src/main/java/com/rank/wallet/domain/PlayerStatus.java
+/home/fouche/dev/projects/rank-ai-harness-poc/services/wallet-service-java/src/main/java/com/rank/wallet/domain/RegulatoryAuditEvent.java
+/home/fouche/dev/projects/rank-ai-harness-poc/services/wallet-service-java/src/main/java/com/rank/wallet/domain/WalletLedgerEntry.java
+/home/fouche/dev/projects/rank-ai-harness-poc/services/wallet-service-java/src/main/java/com/rank/wallet/infrastructure/AuditEventPublisher.java
+/home/fouche/dev/projects/rank-ai-harness-poc/services/wallet-service-java/src/main/java/com/rank/wallet/infrastructure/WalletLedgerRepository.java

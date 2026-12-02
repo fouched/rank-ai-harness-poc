@@ -44,7 +44,7 @@ public class WalletController {
                     "balance", depositService.getBalance(request.playerId())
             ));
         } catch (SaferGamblingException ex) {
-            return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY)
+            return ResponseEntity.status(HttpStatus.UNPROCESSABLE_CONTENT)
                     .body(Map.of("error", "SAFER_GAMBLING_BLOCK", "message", ex.getMessage()));
         }
     }

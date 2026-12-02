@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__rank-engineering-harness__get_openapi_contract"
+    ]
+  }
+}

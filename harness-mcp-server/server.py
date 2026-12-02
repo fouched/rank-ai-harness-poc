@@ -1,9 +1,9 @@
 from pathlib import Path
 import json
 from datetime import datetime, timezone
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 
-mcp = FastMCP("rank-engineering-harness")
+mcp = MCPServer("rank-engineering-harness")
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 CONTEXT_DIR = BASE_DIR / "domain-context"

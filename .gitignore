@@ -1,6 +1,5 @@
 # Java
 **/target/
-**/.mvn/
 
 # Node
 **/node_modules/

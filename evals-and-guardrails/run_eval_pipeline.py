@@ -169,9 +169,12 @@ def main() -> int:
     # Stage 2: LLM-as-a-Judge Semantic & Regulatory Audit
     reg_rules = (CONTEXT_DIR / "uk-regulatory-rules.md").read_text(encoding="utf-8")
     arch_stds = (CONTEXT_DIR / "architecture-standards.md").read_text(encoding="utf-8")
+    openapi_spec = (CONTEXT_DIR / "openapi-wallet-spec.yaml").read_text(encoding="utf-8")
+
+    combined_arch_context = f"{arch_stds}\n\n=== OPENAPI CONTRACT ===\n```yaml\n{openapi_spec}\n```"
 
     print(f"[2/2] Running LLM-as-a-Judge ({JUDGE_MODEL})...")
-    verdict, usage = run_llm_judge(diff_text, reg_rules, arch_stds)
+    verdict, usage = run_llm_judge(diff_text, reg_rules, combined_arch_context)
 
     print(f"  - Summary: {verdict.summary}")
     print(f"  - Audit Trail Verified: {verdict.audit_trail_verified}")

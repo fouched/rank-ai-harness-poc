@@ -49,6 +49,17 @@ def get_architecture_standards(stack: str = "both") -> str:
 
 
 @mcp.tool()
+def get_openapi_contract() -> str:
+    """
+    Fetch the OpenAPI 3.1 contract (openapi-wallet-spec.yaml) governing Java endpoints and React TypeScript DTOs.
+    """
+    spec_path = CONTEXT_DIR / "openapi-wallet-spec.yaml"
+    content = spec_path.read_text(encoding="utf-8")
+    _log_event("context_retrieved", {"asset": "openapi-wallet-spec.yaml"})
+    return content
+
+
+@mcp.tool()
 def preflight_check_snippet(code_snippet: str, language: str) -> str:
     """
     Run fast deterministic guardrail checks on a proposed code snippet before committing.

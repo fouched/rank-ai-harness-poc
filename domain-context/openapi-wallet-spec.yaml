@@ -1,0 +1,148 @@
+openapi: 3.1.0
+info:
+  title: Rank Player Wallet API (POC)
+  version: 1.0.0
+  description: >
+    Contract-first specification governing player deposits, balance queries,
+    idempotency headers, and UKGC safer-gambling rejection responses across
+    Java (Spring Boot) and React (TypeScript).
+
+servers:
+  - url: http://localhost:8080
+    description: Local Spring Boot Wallet Service
+
+paths:
+  /api/v1/wallets/deposits:
+    post:
+      summary: Submit a player deposit
+      operationId: submitDeposit
+      parameters:
+        - name: X-Idempotency-Key
+          in: header
+          required: true
+          description: Unique client-generated key ensuring idempotent ledger writes.
+          schema:
+            type: string
+            minLength: 8
+        - name: X-Correlation-Id
+          in: header
+          required: false
+          description: Distributed trace correlation identifier for regulatory audit logs.
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DepositRequest'
+      responses:
+        '200':
+          description: Deposit accepted and appended to immutable wallet ledger
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DepositSuccessResponse'
+        '400':
+          description: Bean validation failure (e.g., invalid amount or missing required fields)
+        '422':
+          description: Blocked by UKGC safer-gambling status or daily deposit limit gate
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RegulatoryErrorResponse'
+
+  /api/v1/wallets/{playerId}/balance:
+    get:
+      summary: Retrieve current GBP wallet balance
+      operationId: getBalance
+      parameters:
+        - name: playerId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Current calculated wallet balance
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BalanceResponse'
+
+components:
+  schemas:
+    PlayerStatus:
+      type: string
+      enum:
+        - ACTIVE
+        - COOLING_OFF
+        - SELF_EXCLUDED
+
+    DepositRequest:
+      type: object
+      required:
+        - playerId
+        - playerStatus
+        - amount
+      properties:
+        playerId:
+          type: string
+          minLength: 1
+        playerStatus:
+          $ref: '#/components/schemas/PlayerStatus'
+        amount:
+          type: string
+          pattern: '^\d+(\.\d{1,2})?$'
+          description: Decimal GBP amount string (>= 1.00) to avoid floating-point drift.
+
+    DepositSuccessResponse:
+      type: object
+      required:
+        - ledgerId
+        - playerId
+        - amount
+        - currency
+        - balance
+      properties:
+        ledgerId:
+          type: string
+          format: uuid
+        playerId:
+          type: string
+        amount:
+          type: number
+        currency:
+          type: string
+          example: GBP
+        balance:
+          type: number
+
+    BalanceResponse:
+      type: object
+      required:
+        - playerId
+        - currency
+        - balance
+      properties:
+        playerId:
+          type: string
+        currency:
+          type: string
+          example: GBP
+        balance:
+          type: number
+
+    RegulatoryErrorResponse:
+      type: object
+      required:
+        - error
+        - message
+      properties:
+        error:
+          type: string
+          example: SAFER_GAMBLING_BLOCK
+        message:
+          type: string
+          example: "Deposit blocked: player status is SELF_EXCLUDED"

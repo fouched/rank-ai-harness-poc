@@ -66,8 +66,8 @@ export function App() {
 
   return (
       <main style={{ maxWidth: 480, margin: '2rem auto', fontFamily: 'system-ui, sans-serif' }}>
-        <h1>Rank Player Wallet (POC)</h1>
-        <p style={{ color: '#555' }}>
+        <h1>Player Wallet</h1>
+        <p style={{ color: '#d6d6d6' }}>
           UKGC Safer-Gambling &amp; Idempotent Ledger Demo
         </p>
 

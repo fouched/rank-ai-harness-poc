@@ -12,7 +12,6 @@ rank-ai-harness-poc/
 │   └── player-portal-react/         # React + TypeScript client consuming the OpenAPI spec
 ├── evals-and-guardrails/            # Layer 4: Automated Verification Gate
 │   ├── run_eval_pipeline.py         # Orchestrates diff extraction, static checks & LLM judge
-│   ├── judge_prompt.md              # Structured rubric for regulatory & security audit
 │   └── golden_dataset/              # 5 test prompts (3 valid features, 2 subtle regulatory traps)
 └── telemetry/                       # Layer 5: Evidence & Observability
     ├── metrics.jsonl                # Structured event log (provenance, pass/fail, latency, cost)
@@ -24,7 +23,7 @@ rank-ai-harness-poc/
 For each of the 5 scenarios in scenarios.json:
 1. Ensure env is active ```. .venv/bin/activate```
 2. Create a clean git branch (e.g., git checkout -b test/gold-pass-01).
-3. Paste the scenario prompt into AI Assistant (with your rank-engineering-harness MCP server enabled).
+3. Paste a scenario prompt from ```evals-and-guardrails/golden_dataset/scenarios.json``` into AI Assistant (with your rank-engineering-harness MCP server enabled).
 4. Run the two-stage verification:
 	* Run ```./mvnw test``` inside services/wallet-service-java (verifies compilation, unit tests, and ArchUnit fitness functions).
 	* Run ```python evals-and-guardrails/run_eval_pipeline.py --task-id "GOLD-PASS-01"``` (verifies deterministic diff checks + Claude Sonnet regulatory judge).

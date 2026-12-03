@@ -31,7 +31,7 @@ For each of the 5 scenarios in scenarios.json:
 5. Reset back to main ```git checkout main && git branch -D test/gold-pass-01)``` before running the next scenario.
 6. Generate your executive summary: Run python telemetry/report.py and open telemetry/summary.html in your browser.
 
-## MCP server setup - for JetBrains
+## Sample MCP server setup - for JetBrains
 Settings > AI > MCP Servers
 ```json
 {
